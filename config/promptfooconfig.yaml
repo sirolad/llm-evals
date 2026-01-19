@@ -1,0 +1,136 @@
+# Charger AI Quality Evaluation Configuration
+# This file configures the Promptfoo evaluation framework for testing Charger AI outputs
+
+description: "Charger AI Quality Evaluation System"
+
+# ====================
+# PROVIDER CONFIGURATION
+# ====================
+# TODO: Configure this section to integrate with your Charger AI system
+# Options:
+# 1. API endpoint integration
+# 2. Python script wrapper
+# 3. Custom provider implementation
+#
+# Example configurations:
+
+# Option A: If Charger AI has an HTTP API
+# providers:
+#   - id: openai:gpt-4
+#     config:
+#       temperature: 0.7
+#       max_tokens: 1000
+
+# Option B: If using a custom script
+# providers:
+#   - id: exec:python charger_ai_wrapper.py
+#     config:
+#       # Add any configuration needed
+
+# Option C: Multiple providers for comparison
+providers:
+  - id: openai:gpt-4
+    label: "Charger AI (GPT-4)"
+    config:
+      temperature: 0.5
+      max_tokens: 2000
+
+# ====================
+# PROMPTS
+# ====================
+# System prompt that will be prepended to all test prompts
+prompts:
+  - |
+    You are Charger AI, a system that generates UI component specifications in JSON format.
+    
+    Given a user prompt describing a UI component, generate a valid JSON object that follows this structure:
+    - componentType: The type of component (button, input, form, text, container, list, navigation, card, modal, table)
+    - properties: An object containing component-specific properties
+    - children: (optional) An array of nested child components
+    - metadata: (optional) Additional metadata like accessibility info
+    
+    Always respond with valid JSON that matches the schema requirements.
+    
+    User request: {{prompt}}
+
+# ====================
+# DEFAULT ASSERTIONS
+# ====================
+# These assertions apply to all tests unless overridden
+defaultTest:
+  assert:
+    - type: is-json
+      # All outputs must be valid JSON
+
+# ====================
+# TEST CASES
+# ====================
+# Load test cases from external YAML file
+tests: file://../test-cases/test-cases-simple.yaml
+
+# ====================
+# OUTPUT CONFIGURATION
+# ====================
+outputPath: ../reports/
+
+# Generate multiple output formats
+output:
+  - ../reports/results.json
+  - ../reports/report.html
+
+# ====================
+# SHARING & COLLABORATION
+# ====================
+# Set to true to generate shareable links (requires internet connection)
+sharing: false
+
+# ====================
+# PERFORMANCE & CACHING
+# ====================
+# Enable caching to speed up repeat evaluations
+cache:
+  enabled: true
+  path: ../.cache/promptfoo
+
+# Maximum concurrent requests
+maxConcurrency: 4
+
+# ====================
+# EVALUATION SETTINGS
+# ====================
+# Delay between requests (milliseconds) - adjust based on rate limits
+delay: 100
+
+# Repeat each test N times for consistency checking
+# repeat: 1
+
+# ====================
+# LLM-AS-JUDGE CONFIGURATION
+# ====================
+# Configure the LLM used for rubric-based semantic evaluation
+evaluateOptions:
+  # Provider for LLM-as-judge evaluations
+  provider: openai:gpt-4
+  
+  # Temperature for evaluation (lower = more consistent)
+  temperature: 0
+  
+  # Number of retries for failed evaluations
+  maxRetries: 2
+
+# ====================
+# ENVIRONMENT VARIABLES
+# ====================
+# Required environment variables:
+# - OPENAI_API_KEY: For GPT-4 evaluations (if using OpenAI)
+#
+# Optional environment variables:
+# - PROMPTFOO_CACHE_PATH: Override cache location
+# - PROMPTFOO_DISABLE_TELEMETRY: Set to 1 to disable telemetry
+
+# ====================
+# EXTENSIONS
+# ====================
+# Custom extensions can be added here for advanced use cases
+# extensions:
+#   - path: ../scripts/custom-evaluator.js

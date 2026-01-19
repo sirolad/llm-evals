@@ -1,0 +1,34 @@
+{
+  "componentType": "form",
+  "properties": {
+    "id": "login-form"
+  },
+  "children": [
+    {
+      "componentType": "input",
+      "properties": {
+        "label": "Email",
+        "type": "email",
+        "required": true,
+        "placeholder": "Enter your email"
+      }
+    },
+    {
+      "componentType": "input",
+      "properties": {
+        "label": "Password",
+        "type": "password",
+        "required": true,
+        "placeholder": "Enter your password"
+      }
+    },
+    {
+      "componentType": "button",
+      "properties": {
+        "label": "Login",
+        "variant": "primary",
+        "type": "submit"
+      }
+    }
+  ]
+}

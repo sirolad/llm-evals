@@ -1,0 +1,28 @@
+# Reports directory - generated files
+reports/
+
+# Cache
+.cache/
+node_modules/
+
+# Environment variables (contains secrets)
+.env
+.env.local
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Important: Keep config files, schemas, and workflows
+!config/**/*.json
+!schemas/**/*.json
+!golden/**/*.json
+!.github/

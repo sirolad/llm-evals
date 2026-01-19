@@ -1,0 +1,8 @@
+{
+  "componentType": "button",
+  "properties": {
+    "label": "Submit",
+    "variant": "primary",
+    "type": "submit"
+  }
+}

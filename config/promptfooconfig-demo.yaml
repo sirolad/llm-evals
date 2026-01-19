@@ -1,0 +1,39 @@
+# Charger AI Demo Configuration
+# This uses a simple echo provider to demonstrate the evaluation system working
+
+description: "Charger AI Quality Evaluation - Demo Mode"
+
+# Demo provider that returns mock JSON (no API key needed)
+providers:
+  - id: exec:echo '{"componentType":"button","properties":{"label":"Submit","variant":"primary","type":"submit"}}'
+    label: "Charger AI Demo"
+
+# Simple prompt (will be ignored by echo but shown in reports)
+prompts:
+  - "{{prompt}}"
+
+# Simple tests - just validate JSON structure
+tests:
+  - vars:
+      prompt: "Create a primary button labeled Submit"
+    assert:
+      - type: is-json
+      - type: javascript
+        value: JSON.parse(output).componentType === 'button'
+  
+  - vars:
+      prompt: "Create a secondary button labeled Cancel" 
+    assert:
+      - type: is-json
+      - type: contains
+        value: "button"
+  
+  - vars:
+      prompt: "Create a form"
+    assert:
+      - type: is-json
+
+# Output configuration
+outputPath: ../reports/demo-results.json
+
+sharing: false

@@ -1,0 +1,45 @@
+# Golden File Demonstration Config
+# Shows how ground truth validation works using golden files
+
+description: "Charger AI - Golden File Ground Truth Demo"
+
+# Mock provider that returns the exact golden file content
+# (In production, this would be your actual Charger AI)
+providers:
+  - id: file://golden/button-basic-001.json
+    label: "Mock Charger AI (Button)"
+
+prompts:
+  - "{{prompt}}"
+
+# Test that compares output against golden file
+tests:
+  # Test 1: Exact match with golden file
+  - description: "Button test - should match golden file exactly"
+    vars:
+      prompt: "Create a primary button labeled Submit"
+    assert:
+      # Check it's valid JSON
+      - type: is-json
+      
+      # Check specific field exists
+      - type: javascript
+        value: JSON.parse(output).componentType === 'button'
+      
+      # Compare against ground truth (similarity check)
+      - type: javascript
+        value: |
+          const output_obj = JSON.parse(output);
+          const golden = {
+            "componentType": "button",
+            "properties": {
+              "label": "Submit",
+              "variant": "primary",
+              "type": "submit"
+            }
+          };
+          JSON.stringify(output_obj) === JSON.stringify(golden)
+
+output:
+  - reports/golden-demo-results.json
+  - reports/golden-demo-report.html

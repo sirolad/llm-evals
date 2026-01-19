@@ -1,0 +1,50 @@
+{
+  "componentType": "navigation",
+  "properties": {
+    "id": "main-nav"
+  },
+  "children": [
+    {
+      "componentType": "container",
+      "properties": {
+        "className": "nav-item"
+      },
+      "children": [
+        {
+          "componentType": "text",
+          "properties": {
+            "label": "Home"
+          }
+        }
+      ]
+    },
+    {
+      "componentType": "container",
+      "properties": {
+        "className": "nav-item"
+      },
+      "children": [
+        {
+          "componentType": "text",
+          "properties": {
+            "label": "About"
+          }
+        }
+      ]
+    },
+    {
+      "componentType": "container",
+      "properties": {
+        "className": "nav-item"
+      },
+      "children": [
+        {
+          "componentType": "text",
+          "properties": {
+            "label": "Contact"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+description: "Charger AI - Testing with Golden Files"
+
+# Mock provider that returns golden file content
+# This simulates what Charger AI would return
+providers:
+  - id: python:../scripts/mock_charger_ai.py
+    label: "Mock Charger AI (Button)"
+
+prompts:
+  - "{{prompt}}"
+
+tests:
+  # Test 1: Button should match golden file exactly
+  - description: "Primary Submit Button - Golden Match"
+    vars:
+      prompt: "Create a primary button labeled Submit"
+    assert:
+      # Layer 1: Check valid JSON
+      - type: is-json
+      
+      # Layer 2: Check it's a button
+      - type: javascript
+        value: JSON.parse(output).componentType === 'button'
+      
+      # Layer 3: Check label is correct
+      - type: javascript
+        value: JSON.parse(output).properties.label === 'Submit'
+      
+      # Layer 4: Compare with golden file (exact match)
+      - type: javascript
+        value: |
+          const golden = {
+            "componentType": "button",
+            "properties": {
+              "label": "Submit",
+              "variant": "primary",
+              "type": "submit"
+            }
+          };
+          const actual = JSON.parse(output);
+          return JSON.stringify(golden) === JSON.stringify(actual);
+
+output:
+  - reports/golden-test-results.json
+  - reports/golden-test-report.html

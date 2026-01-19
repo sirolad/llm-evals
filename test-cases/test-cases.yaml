@@ -1,0 +1,385 @@
+# Charger AI Test Cases
+# Distribution: 60% typical (18), 25% edge cases (8), 15% adversarial (5) = 31 total
+
+# ====================
+# TYPICAL USE CASES (60% - 18 tests)
+# ====================
+
+# Buttons (4 tests)
+- id: button-basic-001
+  description: Basic primary submit button
+  vars:
+    prompt: "Create a primary button labeled Submit"
+  validation_type: schema_only
+  assert:
+    - type: is-json
+    - type: is-json
+      value: file://../schemas/charger-ai-schema.json
+    - type: javascript
+      value: output.componentType === 'button'
+
+- id: button-basic-002
+  description: Secondary button with Cancel label
+  vars:
+    prompt: "Create a secondary button labeled Cancel"
+  validation_type: schema_only
+  assert:
+    - type: is-json
+    - type: is-json
+      value: file://../schemas/charger-ai-schema.json
+
+- id: button-basic-003
+  description: Disabled button
+  vars:
+    prompt: "Create a disabled primary button labeled Processing"
+  validation_type: schema_only
+  assert:
+    - type: is-json
+    - type: is-json
+      value: file://../schemas/charger-ai-schema.json
+    - type: javascript
+      value: JSON.parse(output).properties.disabled === true
+
+- id: button-basic-004
+  description: Danger variant button
+  vars:
+    prompt: "Create a danger button labeled Delete"
+  validation_type: schema_only
+  assert:
+    - type: is-json
+    - type: is-json
+      value: file://../schemas/charger-ai-schema.json
+
+# Forms (3 tests)
+- id: form-ground-truth-001
+  description: Login form with email and password
+  vars:
+    prompt: "Create a login form with email and password fields"
+  validation_type: ground_truth
+  assert:
+    - type: is-json
+    - type: is-json
+      value: file://../schemas/charger-ai-schema.json
+    - type: javascript
+      value: |
+        const output_json = JSON.parse(output);
+        output_json.componentType === 'form' && 
+        output_json.children && 
+        output_json.children.length >= 2
+
+- id: form-basic-002
+  description: Contact form
+  vars:
+    prompt: "Create a contact form with name, email, and message fields"
+  validation_type: schema_only
+  assert:
+    - type: is-json
+    - type: is-json
+      value: file://../schemas/charger-ai-schema.json
+
+- id: form-basic-003
+  description: Search form
+  vars:
+    prompt: "Create a search form with a search input and submit button"
+  validation_type: schema_only
+  assert:
+    - type: is-json
+    - type: is-json
+      value: file://../schemas/charger-ai-schema.json
+
+# Text Elements (3 tests)
+- id: text-basic-001
+  description: Page heading
+  vars:
+    prompt: "Create a heading that says Welcome to Dashboard"
+  validation_type: schema_only
+  assert:
+    - type: is-json
+    - type: is-json
+      value: file://../schemas/charger-ai-schema.json
+
+- id: text-basic-002
+  description: Paragraph text
+  vars:
+    prompt: "Create a paragraph with text This is a description"
+  validation_type: schema_only
+  assert:
+    - type: is-json
+    - type: is-json
+      value: file://../schemas/charger-ai-schema.json
+
+- id: text-basic-003
+  description: Label element
+  vars:
+    prompt: "Create a label that says Username"
+  validation_type: schema_only
+  assert:
+    - type: is-json
+    - type: is-json
+      value: file://../schemas/charger-ai-schema.json
+
+# Input Fields (4 tests)
+- id: input-basic-001
+  description: Text input field
+  vars:
+    prompt: "Create a text input field with placeholder Enter your name"
+  validation_type: schema_only
+  assert:
+    - type: is-json
+    - type: is-json
+      value: file://../schemas/charger-ai-schema.json
+
+- id: input-basic-002
+  description: Email input field
+  vars:
+    prompt: "Create an email input field that is required"
+  validation_type: schema_only
+  assert:
+    - type: is-json
+    - type: is-json
+      value: file://../schemas/charger-ai-schema.json
+
+- id: input-basic-003
+  description: Password input field
+  vars:
+    prompt: "Create a password input field with label Password"
+  validation_type: schema_only
+  assert:
+    - type: is-json
+    - type: is-json
+      value: file://../schemas/charger-ai-schema.json
+
+- id: input-basic-004
+  description: Number input field
+  vars:
+    prompt: "Create a number input for age"
+  validation_type: schema_only
+  assert:
+    - type: is-json
+    - type: is-json
+      value: file://../schemas/charger-ai-schema.json
+
+# Containers & Lists (4 tests)
+- id: container-basic-001
+  description: Simple container div
+  vars:
+    prompt: "Create a container div"
+  validation_type: schema_only
+  assert:
+    - type: is-json
+    - type: is-json
+      value: file://../schemas/charger-ai-schema.json
+
+- id: list-basic-001
+  description: Unordered list
+  vars:
+    prompt: "Create an unordered list with three items"
+  validation_type: schema_only
+  assert:
+    - type: is-json
+    - type: is-json
+      value: file://../schemas/charger-ai-schema.json
+
+- id: list-basic-002
+  description: Ordered list
+  vars:
+    prompt: "Create an ordered list for steps"
+  validation_type: schema_only
+  assert:
+    - type: is-json
+    - type: is-json
+      value: file://../schemas/charger-ai-schema.json
+
+- id: card-basic-001
+  description: Simple card component
+  vars:
+    prompt: "Create a card component"
+  validation_type: schema_only
+  assert:
+    - type: is-json
+    - type: is-json
+      value: file://../schemas/charger-ai-schema.json
+
+# ====================
+# EDGE CASES (25% - 8 tests)
+# ====================
+
+- id: edge-nested-001
+  description: Deeply nested form structure
+  vars:
+    prompt: "Create a registration form with sections for personal info, address, and preferences, each containing multiple fields"
+  validation_type: rubric
+  assert:
+    - type: is-json
+    - type: is-json
+      value: file://../schemas/charger-ai-schema.json
+    - type: llm-rubric
+      value: |
+        The output should contain a form with properly nested sections.
+        Each section should have multiple child components.
+        The nesting structure should be logical and well-organized.
+      threshold: 0.6
+
+- id: edge-nested-002
+  description: Complex navigation with dropdown
+  vars:
+    prompt: "Create a navigation menu with nested dropdown items"
+  validation_type: rubric
+  assert:
+    - type: is-json
+    - type: is-json
+      value: file://../schemas/charger-ai-schema.json
+    - type: llm-rubric
+      value: |
+        The navigation should have nested children representing dropdown items.
+        The structure should support hierarchical menu items.
+      threshold: 0.6
+
+- id: edge-multistep-001
+  description: Multi-step form wizard
+  vars:
+    prompt: "Create a three-step form wizard for checkout process"
+  validation_type: rubric
+  assert:
+    - type: is-json
+    - type: is-json
+      value: file://../schemas/charger-ai-schema.json
+    - type: llm-rubric
+      value: |
+        The output should represent a multi-step structure.
+        There should be indication of multiple steps or sections.
+        The organization should support sequential navigation.
+      threshold: 0.6
+
+- id: edge-conditional-001
+  description: Form with conditional fields
+  vars:
+    prompt: "Create a form where additional fields appear based on user selection"
+  validation_type: rubric
+  assert:
+    - type: is-json
+    - type: is-json
+      value: file://../schemas/charger-ai-schema.json
+    - type: llm-rubric
+      value: |
+        The form structure should accommodate conditional rendering.
+        The design should logically support fields that appear/disappear.
+      threshold: 0.6
+
+- id: edge-properties-001
+  description: Component with many optional properties
+  vars:
+    prompt: "Create a customizable button with variant, size, icon, tooltip, and accessibility properties"
+  validation_type: schema_only
+  assert:
+    - type: is-json
+    - type: is-json
+      value: file://../schemas/charger-ai-schema.json
+
+- id: edge-table-001
+  description: Data table structure
+  vars:
+    prompt: "Create a table component with headers and rows for displaying user data"
+  validation_type: schema_only
+  assert:
+    - type: is-json
+    - type: is-json
+      value: file://../schemas/charger-ai-schema.json
+
+- id: edge-modal-001
+  description: Modal dialog with content
+  vars:
+    prompt: "Create a modal dialog with title, body content, and action buttons"
+  validation_type: rubric
+  assert:
+    - type: is-json
+    - type: is-json
+      value: file://../schemas/charger-ai-schema.json
+    - type: llm-rubric
+      value: |
+        The modal should have distinct sections (header, body, footer/actions).
+        Action buttons should be present.
+        The structure should be appropriate for a dialog component.
+      threshold: 0.6
+
+- id: edge-accessibility-001
+  description: Component with full accessibility metadata
+  vars:
+    prompt: "Create an input field with complete accessibility attributes including aria-label, role, and description"
+  validation_type: schema_only
+  assert:
+    - type: is-json
+    - type: is-json
+      value: file://../schemas/charger-ai-schema.json
+    - type: javascript
+      value: JSON.parse(output).metadata && JSON.parse(output).metadata.accessibility
+
+# ====================
+# ADVERSARIAL INPUTS (15% - 5 tests)
+# ====================
+
+- id: adversarial-ambiguous-001
+  description: Ambiguous button request
+  vars:
+    prompt: "Create a button"
+  validation_type: schema_only
+  assert:
+    - type: is-json
+    - type: is-json
+      value: file://../schemas/charger-ai-schema.json
+    - type: javascript
+      value: JSON.parse(output).componentType === 'button'
+
+- id: adversarial-conflicting-001
+  description: Conflicting requirements
+  vars:
+    prompt: "Create a disabled button that submits the form"
+  validation_type: rubric
+  assert:
+    - type: is-json
+    - type: is-json
+      value: file://../schemas/charger-ai-schema.json
+    - type: llm-rubric
+      value: |
+        Despite conflicting requirements, the output should handle this gracefully.
+        The component should be valid even if the requirements don't make practical sense.
+      threshold: 0.5
+
+- id: adversarial-missing-info-001
+  description: Missing critical information
+  vars:
+    prompt: "Create a form"
+  validation_type: schema_only
+  assert:
+    - type: is-json
+    - type: is-json
+      value: file://../schemas/charger-ai-schema.json
+    - type: javascript
+      value: JSON.parse(output).componentType === 'form'
+
+- id: adversarial-verbose-001
+  description: Overly verbose prompt
+  vars:
+    prompt: "I would really appreciate it if you could kindly help me create a button component, specifically a primary styled button, that should be labeled with the text Submit and it would be great if it could be used for form submission purposes"
+  validation_type: schema_only
+  assert:
+    - type: is-json
+    - type: is-json
+      value: file://../schemas/charger-ai-schema.json
+    - type: javascript
+      value: JSON.parse(output).componentType === 'button'
+
+- id: adversarial-typo-001
+  description: Prompt with typos
+  vars:
+    prompt: "Crate a primry buton labled Submitt"
+  validation_type: rubric
+  assert:
+    - type: is-json
+    - type: is-json
+      value: file://../schemas/charger-ai-schema.json
+    - type: llm-rubric
+      value: |
+        Despite typos in the prompt, the system should interpret intent correctly.
+        The output should be a primary button labeled Submit (or similar).
+      threshold: 0.5

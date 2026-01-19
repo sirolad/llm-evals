@@ -1,0 +1,56 @@
+# Charger AI Test Cases - Simplified for Initial Testing
+# These tests validate basic functionality without complex assertions
+
+# Basic button tests
+- vars:
+    prompt: "Create a primary button labeled Submit"
+  assert:
+    - type: is-json
+
+- vars:
+    prompt: "Create a secondary button labeled Cancel"
+  assert:
+    - type: is-json
+
+- vars:
+    prompt: "Create a disabled primary button labeled Processing"
+  assert:
+    - type: is-json
+
+# Form tests  
+- vars:
+    prompt: "Create a login form with email and password fields"
+  assert:
+    - type: is-json
+
+- vars:
+    prompt: "Create a contact form with name, email, and message fields"
+  assert:
+    - type: is-json
+
+# Input field tests
+- vars:
+    prompt: "Create a text input field with placeholder Enter your name"
+  assert:
+    - type: is-json
+
+- vars:
+    prompt: "Create an email input field that is required"
+  assert:
+    - type: is-json
+
+- vars:
+    prompt: "Create a password input field with label Password"
+  assert:
+    - type: is-json
+
+# Text elements
+- vars:
+    prompt: "Create a heading that says Welcome to Dashboard"
+  assert:
+    - type: is-json
+
+- vars:
+    prompt: "Create a paragraph with text This is a description"
+  assert:
+    - type: is-json
