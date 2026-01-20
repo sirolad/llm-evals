@@ -10,11 +10,14 @@
   description: Basic primary submit button
   vars:
     prompt: "Create a primary button labeled Submit"
-  validation_type: schema_only
+  validation_type: ground_truth
   assert:
     - type: is-json
     - type: is-json
       value: file://../schemas/charger-ai-schema.json
+    - type: similar
+      value: file://../golden/button-basic-001.json
+      threshold: 0.9
     - type: javascript
       value: output.componentType === 'button'
 
@@ -60,6 +63,9 @@
     - type: is-json
     - type: is-json
       value: file://../schemas/charger-ai-schema.json
+    - type: similar
+      value: file://../golden/form-ground-truth-001.json
+      threshold: 0.9
     - type: javascript
       value: |
         const output_json = JSON.parse(output);
@@ -158,6 +164,20 @@
     - type: is-json
     - type: is-json
       value: file://../schemas/charger-ai-schema.json
+
+# Navigation (1 test)
+- id: navigation-ground-truth-001
+  description: Basic navigation menu
+  vars:
+    prompt: "Create a navigation menu with Home, About, and Contact links"
+  validation_type: ground_truth
+  assert:
+    - type: is-json
+    - type: is-json
+      value: file://../schemas/charger-ai-schema.json
+    - type: similar
+      value: file://../golden/navigation-001.json
+      threshold: 0.9
 
 # Containers & Lists (4 tests)
 - id: container-basic-001

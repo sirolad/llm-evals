@@ -12,9 +12,9 @@ BLUE='\033[0;34m'
 NC='\033[0m' # No Color
 
 # Configuration
-CONFIG_FILE="../config/promptfooconfig.yaml"
-RESULTS_FILE="../reports/results.json"
-REPORT_FILE="../reports/report.html"
+CONFIG_FILE="config/promptfooconfig.yaml"
+RESULTS_FILE="reports/results.json"
+REPORT_FILE="reports/report.html"
 
 # Quality gate thresholds
 MIN_PASS_RATE=95        # Minimum 95% pass rate
